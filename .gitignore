@@ -1,0 +1,7 @@
+*.zip
+*.pdf
+Archive/
+Chantiers/
+__pycache__/
+*.pyc
+.DS_Store
