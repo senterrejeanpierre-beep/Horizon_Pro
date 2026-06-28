@@ -1,0 +1,38 @@
+Skype && Skype.WebExperience && Skype.WebExperience.setGlobalization({
+
+    calendar : {
+        days : {
+            names: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+            namesAbbr: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+        },
+        months: {
+            names: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+            namesAbbr: ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+        },
+        firstDay: 1
+    },
+    time : {
+        AM: "",
+        PM: "",
+        separator: ":",
+        format: {
+            duration: "mm:ss",
+            short: "HH:mm",
+            long: "HH:mm:ss"
+        }
+    },
+    date: {
+        separator: "/",
+        format: {
+            dayMonth: "d/M",
+            dayMonthYear: "d/M/yy",
+            dayAbbr: "dAbbr",
+            dayName: "dName",
+            dateAbbr: "d mAbbr yyyy",
+            shortDateAbbr: "d mAbbr"
+        }
+    },
+    dir: "ltr"
+});
+
+

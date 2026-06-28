@@ -1,0 +1,11 @@
+--- Horizon Pro launcher ---
+Sun Jun 28 08:08:24 CEST 2026
+EXEC_DIR=/Users/senterre/Desktop/Horizon_Pro/app/Horizon Pro.app/Contents/MacOS
+PROJECT_DIR=/Users/senterre/Desktop/Horizon_Pro
+SHELL=/bin/zsh
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: Operation not permitted
+PYTHON=/usr/local/bin/python3
+APP_PID=7066
+JE SUIS DANS LE BON FICHIER
+EXIT_STATUS=0

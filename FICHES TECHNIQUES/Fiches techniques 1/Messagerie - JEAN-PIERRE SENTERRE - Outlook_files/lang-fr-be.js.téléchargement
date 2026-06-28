@@ -1,0 +1,1 @@
+(function(){"use strict";var n=window.microsoft.createNS("adbar.renderers.UI");n.ADCHOICES="Choisir sa pub",n.ADCHOICESGLINK="http://g.msn.com/AIPRIV/fr-be?adchc=1",n.ADCONTAINERARIALABEL="publicit\u00e9",n.ADCHOICESARIALABEL="D\u00e9finissez vos pr\u00e9f\u00e9rences en mati\u00e8re de publicit\u00e9"})()

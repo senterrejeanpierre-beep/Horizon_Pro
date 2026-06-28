@@ -1,0 +1,10 @@
+Horizon Pro se lance exclusivement depuis le point d'entree suivant :
+
+main.py
+
+Raccourcis fournis :
+
+- macOS : Horizon Pro.app
+- Windows : lanceur .cmd
+
+Ces lanceurs executent uniquement le main.py situe a la racine du dossier du logiciel.

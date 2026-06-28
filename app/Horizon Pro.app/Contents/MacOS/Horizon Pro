@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -h "$SOURCE" ]; do
+    EXEC_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+    TARGET="$(readlink "$SOURCE")"
+    case "$TARGET" in
+        /*) SOURCE="$TARGET" ;;
+        *) SOURCE="$EXEC_DIR/$TARGET" ;;
+    esac
+done
+
+EXEC_DIR="$(cd -P "$(dirname "$SOURCE")" >/dev/null 2>&1 && pwd)"
+PROJECT_DIR="$(cd "$EXEC_DIR/../../../.." >/dev/null 2>&1 && pwd)"
+LOG_FILE="$EXEC_DIR/../Resources/launcher.log"
+
+{
+    printf '%s\n' '--- Horizon Pro launcher ---'
+    date
+    printf 'EXEC_DIR=%s\n' "$EXEC_DIR"
+    printf 'PROJECT_DIR=%s\n' "$PROJECT_DIR"
+    printf 'SHELL=%s\n' "${SHELL:-}"
+    printf 'PATH=%s\n' "${PATH:-}"
+} >"$LOG_FILE" 2>&1
+
+cd "$PROJECT_DIR"
+
+if [ ! -f "main.py" ]; then
+    osascript -e 'display dialog "main.py est introuvable dans le dossier Horizon_Pro." buttons {"OK"} default button "OK" with icon stop' >/dev/null 2>&1 || true
+    exit 1
+fi
+
+if [ -x ".venv/bin/python3" ]; then
+    PYTHON=".venv/bin/python3"
+else
+    LOGIN_SHELL="${SHELL:-}"
+    if [ -z "$LOGIN_SHELL" ] || [ ! -x "$LOGIN_SHELL" ]; then
+        LOGIN_SHELL="$(id -P "$(id -un)" 2>/dev/null | awk -F: '{print $10}')"
+    fi
+
+    PYTHON=""
+    if [ -n "$LOGIN_SHELL" ] && [ -x "$LOGIN_SHELL" ]; then
+        PYTHON="$("$LOGIN_SHELL" -lc 'command -v python3 || command -v python' 2>>"$LOG_FILE" | head -n 1 || true)"
+    fi
+
+    if [ -z "$PYTHON" ] && command -v python3 >/dev/null 2>&1; then
+        PYTHON="$(command -v python3)"
+    elif [ -z "$PYTHON" ] && command -v python >/dev/null 2>&1; then
+        PYTHON="$(command -v python)"
+    fi
+
+    if [ -z "$PYTHON" ]; then
+        osascript -e 'display dialog "Python est introuvable." buttons {"OK"} default button "OK" with icon stop' >/dev/null 2>&1 || true
+        exit 1
+    fi
+fi
+
+{
+    printf 'PYTHON=%s\n' "$PYTHON"
+    "$PYTHON" "main.py" &
+    APP_PID=$!
+    printf 'APP_PID=%s\n' "$APP_PID"
+    sleep 1
+    osascript -e 'tell application "System Events" to set frontmost of the first process whose name is "Python" to true' >/dev/null 2>&1 || true
+    wait "$APP_PID"
+    STATUS=$?
+    printf 'EXIT_STATUS=%s\n' "$STATUS"
+    exit "$STATUS"
+} >>"$LOG_FILE" 2>&1

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- saved from url=(0259)https://a.lw.skype.com/Login/silent/MsaCallback?site_name=lw.skype.com&response_type=postmessage&client_id=580081&redirect_uri=https%3a%2f%2foutlook.live.com%2fowa%2f&state=silentloginsdk_1481736294237&partner=999&session_id=asJr1Z0kGSPkmsWIiteV&wa=wsignin1.0 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+
+    <title>Skype</title>
+
+    <script src="./HashFragment.js.téléchargement"></script>
+
+    <script type="text/javascript">
+        var message = "";
+        (function () {
+            var target = "https://outlook.live.com/owa/",
+                messageObject = {"state":"silentloginsdk_1481736294237","rps_token":"EgALAgMAAAAEgAAADAABMZcLpnooAvpcJtq9F4yyQrS04etPpIw1imo2qrJb9mrY80xlrn6lR5ePBuX/E5w8kN61+RoyIwbzYiW7CBGpwazbNE8smitocyM+4zUfqfs2vjEuA9oFa1jiSd5mcsvbcv5bFAeh3OlaLq3TUF/d1cVW4WpPe0IvB9j2qJ2TVXGIlxaD2V4PymWqo/pU7ws8kRzM7QMaCzIc18KsOH+jK2kOO2od9HzcbGoOCkhjDUneFa8p4Ev8SVy2rfJ3jz0wvgLRikzniNCQptthL724ZkPT25ygHR91TotVZCbyVFe3BBP8BvlixIKJi5dAwjokFj4++1feBxI1GioGAYFSEPoAcQD6AHBIAQBIj1pCZoBRWGAUTViqeQQAChMgABAAAEYAAAAAAAAhQkUABDcxMDAAeq+FBAwCAABYwW1AAARDAAtKRUFOLVBJRVJSRQAIU0VOVEVSUkUAAAABTAAAAAAAAAAAAAAAAAAAyRaKpPejfD0AAGaAUVjm0VJYAAAAAAAAAAAAAAAADwAxMDkuODguMjE0LjE3OAAFAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAfaFqqR7jP5sAAAAAAAAAAAAAAAAAAAAAAAAVAHNlbnRlcnJlQGhvdG1haWwuY29tAAAAAAAAAAAAAAAAAAAAAAAAAA==","site_name":"lw.skype.com","skypetoken":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IjEyIn0.eyJpYXQiOjE0ODE3MzYyOTYsImV4cCI6MTQ4MTgyMjY5NCwic2t5cGVpZCI6ImxpdmU6c2VudGVycmUiLCJzY3AiOjk1OCwiY3NpIjoiMiIsImNpZCI6ImY3YTM3YzNkYzkxNjhhYTQiLCJhYXQiOjE0ODE0NDY0OTZ9.jFfe2OsBgIRRyfZdOBg3OoezYuYs06bOEkMts0qSlp5_7Gu8WYDnwWqW26k4H9I3bxQeEz9GSTM7GSTycY1TAdE0y1flKJ8u3xzv94SX1tLlgIEdpUAtENZUmUON73f6wb9YWKaS3a7Tkx1rG8dfM2knVU1UZ4bOapjikUeDag1DFD_GINWtIRpTfIDPmrZXjX1Fy6NzPvnwkN8f","expires_in":"86398"};
+
+            window.hashFragment.parseHashParams();
+            var error = window.hashFragment.getHashParam("error");
+            var errorDescription = window.hashFragment.getHashParam("error_description");
+
+            if (!!error && error.length) {
+                messageObject.error = error;
+                messageObject.error_description = errorDescription;
+            }
+            
+            var message = JSON.stringify(messageObject);
+
+            if (!!window.opener) {                              // Send postMessage from a Popup and close window
+                window.opener.postMessage(message, target);
+                window.close();
+            } else if (!!window.parent) {                       // Send postMessage from an Iframe
+                window.parent.postMessage(message, target);
+            }
+        }());
+    </script>
+</head>
+<body>
+
+</body></html>
